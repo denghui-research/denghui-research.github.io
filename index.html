@@ -623,34 +623,54 @@ main {
 }
 
 /* ============ SERVICE ============ */
-.service-group { margin-bottom: 22px; }
-.service-group:last-child { margin-bottom: 0; }
+/* Align roles in a narrow column; keep short appointments on one line. */
+.service-group {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+.service-group:last-child { border-bottom: 1px solid var(--rule); }
 .service-group h3 {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-  margin: 0 0 8px;
-  font-weight: 500;
-}
-.service-group ul { list-style: none; padding: 0; margin: 0; }
-.service-group li {
-  padding: 6px 0;
+  font-family: var(--sans);
   font-size: 14px;
+  line-height: 1.6;
   color: var(--ink);
-  border-bottom: 1px dashed var(--rule);
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  margin: 0;
+  font-weight: 600;
 }
-.service-group li:first-child { border-top: 1px dashed var(--rule); }
+.service-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  align-content: start;
+}
+.service-group li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
 .service-group li .year {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--ink-mute);
   white-space: nowrap;
+  margin-left: 5px;
+}
+.service-group.service-details ul { display: grid; gap: 7px; }
+.service-details li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+}
+@media (max-width: 640px) {
+  .service-group { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
+  .service-group ul { column-gap: 16px; }
 }
 
 /* ============ AWARDS ============ */
@@ -1630,25 +1650,25 @@ footer a:hover { color: var(--accent); }
         <div class="service-group">
           <h3>Demo Chair</h3>
           <ul>
-            <li><a href="https://witsconf.org/wits_2026_people/" target="_blank" rel="noopener">WITS 2026</a> <span class="year">2026</span></li>
+            <li><a href="https://witsconf.org/wits_2026_people/" target="_blank" rel="noopener">WITS</a> <span class="year">2026</span></li>
           </ul>
         </div>
 
-        <div class="service-group">
+        <div class="service-group service-details">
           <h3>Workshop &amp; Tutorial</h3>
           <ul>
             <li><a href="https://ai-native-academia.github.io/" target="_blank" rel="noopener">AI-Native Academia: Authorship, Peer Review, and Conference Governance under AI &mdash; NeurIPS 2026 Workshop</a> <span class="year">2026</span></li>
             <li><a href="https://evidencing-llm-misuse.github.io/#speakers" target="_blank" rel="noopener">Evidencing LLM Misuse &mdash; KDD 2026 Hands-on Tutorial</a> <span class="year">2026</span></li>
-            <li>Workshop on GenAI for Fintech &amp; Regulation &mdash; ICDM <span class="year">2025</span></li>
-            <li>NAACL LLM Copyright Tutorial <span class="year">2025</span></li>
+            <li><span>Workshop on GenAI for Fintech &amp; Regulation &mdash; ICDM</span> <span class="year">2025</span></li>
+            <li><span>NAACL LLM Copyright Tutorial</span> <span class="year">2025</span></li>
           </ul>
         </div>
 
-        <div class="service-group">
+        <div class="service-group service-details">
           <h3>Session Chair</h3>
           <ul>
-            <li>AI-driven Business Analytics &mdash; ICIS <span class="year">2023</span></li>
-            <li>Graph Learning &amp; Social Networks &mdash; ACM SIGKDD <span class="year">2022</span></li>
+            <li><span>AI-driven Business Analytics &mdash; ICIS</span> <span class="year">2023</span></li>
+            <li><span>Graph Learning &amp; Social Networks &mdash; ACM SIGKDD</span> <span class="year">2022</span></li>
           </ul>
         </div>
 
